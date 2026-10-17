@@ -1387,8 +1387,17 @@ footer {
   .hero { gap: 30px; padding-top: 46px; padding-bottom: 54px; }
   .hero-text h1 { font-size: clamp(34px, 11vw, 46px); }
   .hero-text button { width: 100%; }
-  .cards, .why-grid, .dashboard-grid, .product-grid { grid-template-columns: 1fr; }
-  .product-card img { height: 220px; }
+  
+  .cards, .why-grid, .dashboard-grid { grid-template-columns: 1fr; }
+  
+  .product-grid { 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    gap: 12px; 
+  }
+  .product-card .product-content {
+    padding: 12px;
+  }
+
   .footer-container { grid-template-columns: 1fr; }
   .footer-brand { grid-column: auto; }
   .category-filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
