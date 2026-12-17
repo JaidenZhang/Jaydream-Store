@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengalihkan ke Jaydream Store...</title>
+    
+    <!-- 1. Redirect via Meta Refresh (Cadangan jika JavaScript mati) -->
+    <meta http-equiv="refresh" content="0; url=https://jaydreamstore.my.id">
+    
+    <!-- 2. Redirect Instan via JavaScript -->
+    <script>
+        // Menggunakan .replace() agar saat user klik tombol "Back" di HP/browser, 
+        // mereka tidak terjebak looping kembali ke topup.html
+        window.location.replace("https://jaydreamstore.my.id");
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #38bdf8;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="loader"></div>
+    <p>Mengalihkan ke halaman Top Up...<br>
+    Jika tidak berpindah otomatis, <a href="https://jaydreamstore.toko.vip">klik di sini</a>.</p>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JaydreamStore</title>
+    <!-- Style utama tetap dipakai -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Style khusus HP dimuat setelah style.css agar tidak bentrok di desktop -->
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <img src="assets/logo.png" alt="Logo">
+            <h2>JaydreamStore</h2>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="topup.html">Top Up</a></li>
+            <li><a href="joki.html">Jasa / Joki</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="nav-auth-btn" onclick="window.location.href='login.html'">Login</button>
+            <button class="menu-toggle" id="mobile-menu-btn" aria-label="Buka Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Semua Kebutuhan<br><span>Editor & Gamer</span></h1>
+            <p>Preset Alight Motion, Premium Apps, dan Top Up Game dalam satu tempat.</p>
+            <button onclick="window.location.href='store.html'">Mulai Belanja</button>
+        </div>
+        <div class="hero-image">
+            <img src="assets/logo.png" alt="JaydreamStore Mascot">
+        </div>
+        <!-- Aksen gelombang emas di bagian bawah hero khusus tampilan HP -->
+        <div class="hero-waves" aria-hidden="true">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="goldWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+                        <stop offset="50%" stop-color="#b45309" stop-opacity="0.18" />
+                        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.35" />
+                    </linearGradient>
+                    <linearGradient id="goldWave2" x1="100%" y1="0%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#ea580c" stop-opacity="0.3" />
+                        <stop offset="60%" stop-color="#78350f" stop-opacity="0.1" />
+                        <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.25" />
+                    </linearGradient>
+                </defs>
+                <path fill="url(#goldWave2)" d="M0,224L80,208C160,192,320,160,480,170.7C640,181,800,235,960,245.3C1120,256,1280,224,1360,208L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+                <path fill="url(#goldWave1)" d="M0,128L60,144C120,160,240,192,360,218.7C480,245,600,267,720,250.7C840,235,960,181,1080,176C1200,171,1320,213,1380,234.7L1440,256L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="category">
+        <h2>Kategori</h2>
+        <div class="cards">
+            <div class="card">🎬<h3>Preset AM</h3></div>
+            <div class="card">🎮<h3>Top Up Game</h3></div>
+            <div class="card">💎<h3>Premium Apps</h3></div>
+            <div class="card">🤖<h3>AI Tools</h3></div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <h2>Produk Populer</h2>
+        <div class="product-grid">
+            <!-- Kartu Produk 1 -->
+            <div class="product-card">
+                <div class="product-media">
+                    <img src="assets/products/Capcutpro.jpg" alt="Capcut Pro">
+                </div>
+                <div class="product-content">
+                    <h3>Capcut Pro</h3>
+                    <p>★★★★★ (120)</p>
+                    <div class="product-price">
+                        <span>Rp30.000</span>
+                    </div>
+                    <button class="product-buy-button" onclick="window.location.href='store.html'">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Kartu Produk 2 -->
+            <div class="product-card">
+                <div class="product-media">
+                    <img src="assets/products/Alightmotionprem.jpg" alt="Alight Motion Premium">
+                </div>
+                <div class="product-content">
+                    <h3>Alight Motion Premium</h3>
+                    <p>★★★★★ (92)</p>
+                    <div class="product-price">
+                        <span>Rp5.000</span>
+                    </div>
+                    <button class="product-buy-button" onclick="window.location.href='store.html'">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Kartu Produk 3 -->
+            <div class="product-card">
+                <div class="product-media">
+                    <img src="assets/products/wdp.jpg" alt="Weekly Diamond Pass">
+                </div>
+                <div class="product-content">
+                    <h3>Weekly Diamond Pass</h3>
+                    <p>★★★★★ (75)</p>
+                    <div class="product-price">
+                        <span>Rp32.000</span>
+                    </div>
+                    <button class="product-buy-button" onclick="window.location.href='store.html'">Beli Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why">
+        <h2>Kenapa JaydreamStore?</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="icon">⚡</div>
+                <h3>Proses Cepat</h3>
+                <p>Produk langsung dikirim setelah pembayaran berhasil.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">🔒</div>
+                <h3>Pembayaran Aman</h3>
+                <p>Mendukung QRIS, E-Wallet, dan Transfer Bank.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">🎯</div>
+                <h3>Kualitas Terjamin</h3>
+                <p>Preset dan produk telah diuji sebelum dijual.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">💬</div>
+                <h3>Support</h3>
+                <p>Siap membantu jika ada kendala.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial">
+        <h2>Apa Kata Mereka?</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"Presetnya keren, edit jadi lebih cepat."</p>
+                <h4>★★★★★</h4>
+                <span>Rizky</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Top up masuk dalam hitungan detik."</p>
+                <h4>★★★★★</h4>
+                <span>Kevin</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Website mudah dipakai dan tampilannya bersih."</p>
+                <h4>★★★★★</h4>
+                <span>Naufal</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="assets/logo.png" alt="Logo">
+                <h2>JaydreamStore</h2>
+                <p>Semua kebutuhan editor dan gamer dalam satu tempat.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Menu</h3>
+                <a href="#">Store</a>
+                <a href="#">Premium Apps</a>
+                <a href="topup.html">Top Up</a>
+            </div>
+            <div class="footer-links">
+                <h3>Bantuan</h3>
+                <a href="#">FAQ</a>
+                <a href="about.html#contact">Kontak</a>
+                <a href="#">Kebijakan</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 JaydreamStore. All Rights Reserved.</div>
+    </footer>
+
+    <!-- Script Toggle Hamburger Menu Mobile -->
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (menuBtn && navMenu) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('show');
+                menuBtn.classList.toggle('active', isOpen);
+                menuBtn.setAttribute('aria-expanded', isOpen);
+            });
+        }
+    </script>
+
+    <!-- 1. Muat Library Supabase JS v2 dari CDN terlebih dahulu -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 2. Muat konfigurasi & client lokal setelah CDN -->
+    <script src="js/auth-config.js"></script>
+    <script src="js/auth-client.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/jaybotwidget.js"></script>
+</body>
+</html>

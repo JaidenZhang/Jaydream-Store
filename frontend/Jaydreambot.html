@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaydream Bot - AI Assistant</title>
+    <link rel="stylesheet" href="css/jaybot.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+
+    <div class="chat-wrapper">
+        <!-- HEADER -->
+        <header class="chat-header">
+            <div class="header-left">
+                <a href="index.html" class="back-btn" title="Kembali ke Beranda">
+                    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </a>
+                <div class="bot-avatar">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5 2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5z"/>
+                    </svg>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="bot-info">
+                    <h1>Jaydream Bot</h1>
+                    <p>• Online</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button id="clearChatBtn" class="icon-btn" title="Bersihkan Chat">
+                    <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- AREA PESAN CHAT -->
+        <main class="chat-box" id="chatBox">
+            <!-- Pesan sambutan awal akan di-render lewat JS -->
+        </main>
+
+        <!-- TOMBOL PERTANYAAN CEPAT (QUICK REPLIES) -->
+        <div class="quick-prompts" id="quickPrompts">
+            <button class="prompt-chip" data-text="Cara order di Jaydream gimana?">🛒 Cara Order</button>
+            <button class="prompt-chip" data-text="Metode pembayaran apa saja yang tersedia?">💳 Metode Pembayaran</button>
+            <button class="prompt-chip" data-text="Apa keuntungan daftar jadi Reseller?">⭐ Info Reseller</button>
+            <button class="prompt-chip" data-text="Pesanan saya belum masuk, harus gimana?">🛠️ Kendala Pesanan</button>
+        </div>
+
+        <!-- AREA INPUT PESAN -->
+        <footer class="chat-input-area">
+            <form id="chatForm" class="input-form">
+                <textarea 
+                    id="userInput" 
+                    placeholder="Ketik pertanyaanmu di sini..." 
+                    rows="1"
+                    required
+                ></textarea>
+                <button type="submit" id="sendBtn" class="send-btn" aria-label="Kirim Pesan">
+                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </form>
+            <div class="footer-note">
+                Jaydream AI Assistant dapat membuat kesalahan. Hubungi Admin WA jika butuh bantuan darurat.
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/jaybot.js"></script>
+</body>
+</html>
