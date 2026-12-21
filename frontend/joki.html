@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Jasa & Joki | JaydreamStore</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
-    <!-- CSS Baru Khusus Top Up, Joki & Popup -->
+    <!-- CSS Khusus Top Up, Joki & Popup -->
     <link rel="stylesheet" href="css/custom-pages.css">
+    <link rel="stylesheet" href="css/mobilejoki.css">
 </head>
 <body>
 
@@ -23,17 +24,16 @@
         <li><a href="about.html">About Us</a></li>
     </ul>
     <button id="nav-auth-btn" onclick="location.href='login.html'">Login</button>
+    <button class="menu-toggle" aria-label="Buka Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <main class="jd-container">
-    <!-- Header Halaman -->
     <div class="jd-page-header">
         <span class="jd-badge">🎬 Layanan Kreatif & Digital</span>
         <h1>JASA & <span>JOKI</span></h1>
         <p>Butuh joki montage MLBB, pembuatan website profesional, atau jasa edit video kece? Pilih paket di bawah dan langsung konsultasi via WhatsApp!</p>
     </div>
 
-    <!-- Filter Tab Kategori Joki -->
     <div class="jd-joki-tabs">
         <button class="jd-joki-tab active" data-category="all">Semua Layanan</button>
         <button class="jd-joki-tab" data-category="montage">🎮 Joki Montage</button>
@@ -41,7 +41,6 @@
         <button class="jd-joki-tab" data-category="edit">✨ Joki Edit (Paid Edit)</button>
     </div>
 
-    <!-- Container Daftar Paket Joki -->
     <div id="joki-services-grid" class="jd-joki-grid">
         <!-- Kartu layanan Joki akan di-render otomatis oleh js/joki.js -->
     </div>
@@ -54,10 +53,16 @@
 <script src="js/auth-config.js"></script>
 <script src="js/auth-client.js"></script>
 <script src="js/index.js"></script>
-<!-- Script Baru -->
 <script src="js/popup.js"></script>
 <script src="js/joki.js"></script>
 <script src="js/particles.js"></script>
 <script src="js/jaybotwidget.js"></script>
+<script>
+document.querySelectorAll('.menu-toggle').forEach(b => b.addEventListener('click', () => {
+  const open = b.closest('nav').querySelector('ul').classList.toggle('show');
+  b.classList.toggle('active', open);
+  b.setAttribute('aria-expanded', open);
+}));
+</script>
 </body>
 </html>

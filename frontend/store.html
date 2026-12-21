@@ -6,7 +6,7 @@
     <title>Store | JaydreamStore</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/mobilestore.css">
 </head>
 <body>
 <nav>
@@ -22,6 +22,7 @@
         <li><a href="about.html">About Us</a></li>
     </ul>
     <button id="nav-auth-btn" onclick="window.location.href='login.html'">Login</button>
+    <button class="menu-toggle" aria-label="Buka Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 <section class="store">
     <div class="store-heading">
@@ -48,5 +49,12 @@
 <script src="js/store.js"></script>
 <script src="js/particles.js"></script>
 <script src="js/jaybotwidget.js"></script>
+<script>
+document.querySelectorAll('.menu-toggle').forEach(b => b.addEventListener('click', () => {
+  const open = b.closest('nav').querySelector('ul').classList.toggle('show');
+  b.classList.toggle('active', open);
+  b.setAttribute('aria-expanded', open);
+}));
+</script>
 </body>
 </html>
