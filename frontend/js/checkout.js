@@ -194,7 +194,7 @@ async function confirmQris() {
     };
 
     // TODO: GANTI URL INI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU NANTI
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyv9OSsDKCPUtCUfDZmQLdHDD4jmGER0srnx62p5VrL2mTVuU8bD9NgfQ20OKY6bV3/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmC_Rlydx0BGnbhPRm4nbtvBoHCJGBcPR3bHTFNRkPqLDSydfilkfd4HER3VLipWbQ/exec";
 
     try {
         if (SCRIPT_URL !== "PASTE_URL_WEB_APP_GOOGLE_SCRIPT_DI_SINI") {
