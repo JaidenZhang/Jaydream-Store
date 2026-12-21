@@ -1,0 +1,72 @@
+/* ==========================================
+   CHECKOUT (MOBILE)
+   Dimuat lewat media="(max-width: 768px)" di checkout.html
+   ========================================== */
+
+.checkout {
+    padding: 16px 12px;
+}
+
+.checkout h1 {
+    font-size: 22px;
+}
+
+/* Kolom kiri dan kanan ditumpuk vertikal */
+.checkout .checkout-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.checkout .checkout-left,
+.checkout .checkout-right {
+    width: 100%;
+}
+
+/* Area sentuh lebih besar */
+.checkout .pay-option {
+    min-height: 56px;
+    padding: 10px 12px;
+    touch-action: manipulation;
+}
+
+.checkout .pay-option img {
+    width: 36px;
+    height: 36px;
+}
+
+.checkout .pay-option-name {
+    font-size: 15px;
+}
+
+.checkout #pay-button,
+.checkout #confirm-qris-btn {
+    min-height: 48px;
+}
+
+/* Gambar QRIS dibuat selebar layar */
+.checkout .qris-image {
+    max-width: 100%;
+}
+
+.checkout .pay-number {
+    font-size: 18px;
+    padding: 12px 10px;
+    word-break: break-all;
+}
+
+/* Modal QRIS: lebih lebar di HP */
+.qris-modal {
+    padding: 12px;
+}
+
+.qris-modal-content {
+    width: calc(100vw - 24px);
+}
+
+.qris-modal-close {
+    top: -12px;
+    right: -4px;
+    width: 40px;
+    height: 40px;
+}
