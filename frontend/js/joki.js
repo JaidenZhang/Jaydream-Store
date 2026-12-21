@@ -1,7 +1,7 @@
 /* =========================================================
    DATA & LOGIKA HALAMAN JASA / JOKI JAYDREAM STORE
    ========================================================= */
-const JOKI_WA_NUMBER = "6282384118428";
+const JOKI_WA_NUMBER = "6282172568157";
 
 const JOKI_SERVICES = [
     // 1. JOKI MONTAGE
