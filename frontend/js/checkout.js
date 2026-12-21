@@ -131,6 +131,14 @@ function payNow() {
     }
 
     // Preset / Premium: validasi email
+    const waInput = document.getElementById("wa");
+    const wa = waInput.value.replace(/\D/g, "");
+    if (!/^(08|628)\d{7,12}$/.test(wa)) {
+        alert("Mohon masukkan nomor WhatsApp yang valid (contoh: 08123456789)!");
+        waInput.focus();
+        return;
+    }
+    waInput.disabled = true;
     const emailInput = document.getElementById("email");
     const email = emailInput.value.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -185,16 +193,19 @@ async function confirmQris() {
     btn.textContent = "Mencatat Pesanan...";
     btn.disabled = true;
 
+    const wa = document.getElementById("wa").value.replace(/\D/g, "");
+
     const orderData = {
         product: currentProduct.name,
         email: email,
+        wa: wa,
         qty: qty,
         total: totalTransfer,
         payment: METODE_LABEL[selectedMethod]
     };
 
     // TODO: GANTI URL INI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU NANTI
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMSVbfCWokpVz5deR5Hk5A4B50Kd0cjM_FD5DAZnlzW_kDV-tYOK7Ed1BCaYV46eyb/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwr7aiJWAntvikFNjIaIkfpbn8SINSwVzIO4amRm-5lUVe0dLRysqp5BWfw9uzqshvP/exec";
 
     try {
         if (SCRIPT_URL !== "PASTE_URL_WEB_APP_GOOGLE_SCRIPT_DI_SINI") {
