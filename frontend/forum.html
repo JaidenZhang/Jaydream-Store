@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d13">
+  <title>Forum | JaydreamStore</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/christmas-theme.css">
+</head>
+<body class="forum-page">
+<div class="christmas-cloud-parallax" aria-hidden="true">
+  <div class="cloud-layer cloud-layer-back" data-cloud-depth=".012"></div>
+  <div class="cloud-layer cloud-layer-mid" data-cloud-depth=".022"></div>
+</div>
+  <nav>
+    <div class="logo"><img src="assets/logo.png" alt=""><h2>JaydreamStore</h2></div>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="store.html">Store</a></li>
+      <li><a href="topup.html">Top Up</a></li>
+      <li><a href="joki.html">Jasa / Joki</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="forum.html" class="active" aria-current="page">Forum</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="nav-auth-btn" type="button" onclick="window.location.href='login.html'">Login</button>
+      <button class="menu-toggle" id="mobile-menu-btn" aria-label="Buka Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <main class="forum-coming-soon">
+    <div class="forum-coming-content">
+      <span class="forum-eyebrow"><span aria-hidden="true">✦</span> Jaydream Community</span>
+      <h1>Forum Jaydream<span>Coming Soon</span></h1>
+      <p>Ruang Rating, Ulasan dan komunitas untuk ngobrol seputar game, aplikasi premium, preset, dan tips kreatif sedang disiapkan.</p>
+      <a class="forum-home-link" href="index.html">← Kembali ke Home</a>
+    </div>
+  </main>
+  <script>
+    const menuButton = document.getElementById('mobile-menu-btn');
+    const navMenu = document.getElementById('nav-menu');
+    menuButton.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('show');
+      menuButton.classList.toggle('active', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+  <script src="js/particles.js"></script>
+    <script src="js/cloud-parallax.js"></script>
+</body>
+</html>

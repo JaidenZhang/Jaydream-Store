@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | JaydreamStore</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/mobilecheckout.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="css/christmas-theme.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="assets/logo.png">
+        <h2>JaydreamStore</h2>
+    </div>
+    <a class="checkout-forum-link" href="forum.html">Forum</a>
+</nav>
+
+<section class="checkout">
+    <h1>Checkout</h1>
+    <div class="checkout-container">
+
+        <div class="checkout-left">
+            <div class="product-box">
+                <img id="checkout-image">
+                <div>
+                    <h2 id="checkout-name">Memuat...</h2>
+                    <p id="checkout-category"></p>
+                    <h3 id="checkout-price"></h3>
+                    <p id="checkout-qty" style="color: #666; margin-top: 6px; font-weight: bold;"></p>
+                </div>
+            </div>
+
+            <!-- Email Box (Hidden for Top Up) -->
+            <div class="buyer-box" id="email-box">
+                <h2>Email Pengiriman :</h2>
+                <input type="email" id="email" placeholder="nama@email.com" required>
+                <small id="email-note" style="color: #666; display: block; margin-top: 8px;"></small>
+                <h2 style="margin-top: 16px;">Nomor WhatsApp :</h2>
+                <input type="tel" id="wa" placeholder="08xxxxxxxxxx" inputmode="numeric" required>
+                <small style="color: #666; display: block; margin-top: 8px;">* Info pembayaran dan produk juga dikirim ke nomor ini.</small>
+            </div>
+
+            <!-- Pilih Metode Pembayaran (Hidden for Top Up) -->
+            <div class="buyer-box pay-method-box" id="payment-box">
+                <h2>Metode Pembayaran :</h2>
+                <div class="pay-options" role="radiogroup" aria-label="Metode pembayaran">
+                    <label class="pay-option">
+                        <input type="radio" name="metode" value="qris">
+                        <img src="assets/payment/qris.png" alt="Logo QRIS">
+                        <span class="pay-option-name">QRIS</span>
+                        <span class="pay-option-circle"></span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="metode" value="gopay">
+                        <img src="assets/payment/gopay.png" alt="Logo GoPay">
+                        <span class="pay-option-name">GoPay</span>
+                        <span class="pay-option-circle"></span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="metode" value="dana">
+                        <img src="assets/payment/dana.png" alt="Logo DANA">
+                        <span class="pay-option-name">DANA</span>
+                        <span class="pay-option-circle"></span>
+                    </label>
+                </div>
+                <small class="pay-method-note">* Pilih salah satu metode, lalu tekan tombol bayar.</small>
+            </div>
+
+            <!-- Instruksi Pembayaran (muncul setelah tekan tombol bayar) -->
+            <div id="payment-instructions" class="payment-box pay-instructions" style="display: none;">
+                <h2>Instruksi Pembayaran</h2>
+
+                <div id="ins-qris" class="pay-panel" style="display: none;">
+                    <p class="pay-desc">Scan QRIS di bawah lalu transfer TEPAT sesuai nominal (termasuk 3 digit terakhir) agar terdeteksi otomatis. Ketuk gambar untuk memperbesar.</p>
+                    <div class="qris-image-container">
+                        <img id="qris-image" src="assets/products/Qris Jaydream.jpeg" alt="QRIS JaydreamStore" class="qris-image" title="Ketuk untuk memperbesar">
+                    </div>
+                </div>
+
+                <div id="ins-gopay" class="pay-panel" style="display: none;">
+                    <p class="pay-desc">Kirim pembayaran ke nomor GoPay di bawah ini sesuai nominal (termasuk 3 digit terakhir).</p>
+                    <span class="pay-number">082172568157</span>
+                </div>
+
+                <div id="ins-dana" class="pay-panel" style="display: none;">
+                    <p class="pay-desc">Kirim pembayaran ke nomor DANA di bawah ini sesuai nominal (termasuk 3 digit terakhir).</p>
+                    <span class="pay-number">081318926558</span>
+                </div>
+
+                <p class="pay-note" id="qris-note"></p>
+                <p class="pay-warning" id="ins-warning"></p>
+            </div>
+        </div>
+
+        <div class="checkout-right">
+            <div class="summary">
+                <h2>Ringkasan</h2>
+                <div class="row">
+                    <span>Harga (<span id="summary-qty-count">1</span>x)</span>
+                    <span id="summary-price">Rp0</span>
+                </div>
+                <div class="row" id="row-kode-unik" style="display: none;">
+                    <span>Kode Unik</span>
+                    <span id="summary-unique-code" style="color: #f59e0b; font-weight: bold;">+ Rp0</span>
+                </div>
+                <div class="promo-code-box" id="promo-code-box">
+                    <label for="promo-code-input">Kode Promo</label>
+                    <div class="promo-code-controls">
+                        <input id="promo-code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="40" placeholder="Masukkan kode promo">
+                        <button id="apply-promo-btn" type="button">Gunakan</button>
+                    </div>
+                    <p id="promo-code-status" class="promo-code-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="row promo-discount-row" id="row-promo-discount" style="display: none;">
+                    <span>Diskon Promo</span>
+                    <span id="summary-promo-discount">- Rp0</span>
+                </div>
+                <hr>
+                <div class="row total">
+                    <span>Total Pembayaran</span>
+                    <span id="summary-total">Rp0</span>
+                </div>
+
+                <button id="pay-button" style="transition: all 0.3s ease;">
+                    Memproses...
+                </button>
+
+                <button id="confirm-qris-btn" style="display: none; background: #27ae60; margin-top: 12px; transition: all 0.3s ease;">
+                    Saya Sudah Transfer
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Modal QRIS (diperbesar saat gambar diklik) -->
+<div id="qris-modal" class="qris-modal" hidden>
+    <div class="qris-modal-backdrop" data-close></div>
+    <div class="qris-modal-content">
+        <button type="button" class="qris-modal-close" data-close aria-label="Tutup">&times;</button>
+        <img src="assets/products/Qris Jaydream.jpeg" alt="QRIS JaydreamStore (besar)">
+    </div>
+</div>
+
+<script src="js/checkout.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+</html>

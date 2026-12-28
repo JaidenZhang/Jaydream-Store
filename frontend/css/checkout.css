@@ -1,0 +1,253 @@
+/* ==========================================
+   CHECKOUT (DESKTOP)
+   style.css tetap dipakai untuk tampilan umum
+   ========================================== */
+
+/* Pilihan metode pembayaran */
+.checkout .pay-method-box {
+    margin-top: 20px;
+}
+
+.checkout .pay-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.checkout .pay-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.checkout .pay-option:hover {
+    border-color: #e74c3c;
+}
+
+/* Radio asli disembunyikan, tampilannya diganti kotak + lingkaran */
+.checkout .pay-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.checkout .pay-option img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.checkout .pay-option-name {
+    flex: 1;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.checkout .pay-option-circle {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #9ca3af;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.checkout .pay-option.is-selected {
+    border-color: #e74c3c;
+    background: #fff5f5;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+.checkout .pay-option.is-selected .pay-option-circle {
+    border-color: #e74c3c;
+}
+
+.checkout .pay-option.is-selected .pay-option-circle::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #e74c3c;
+}
+
+/* Setelah tombol bayar ditekan, pilihan dikunci */
+.checkout .pay-options.is-locked .pay-option {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.checkout .pay-method-note {
+    display: block;
+    margin-top: 8px;
+    color: #666;
+}
+
+/* Instruksi pembayaran */
+.checkout .pay-instructions {
+    margin-top: 20px;
+}
+
+.checkout .pay-desc {
+    line-height: 1.5;
+}
+
+.checkout .pay-number {
+    display: block;
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    background: #f9fafb;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    user-select: all;
+}
+
+.checkout .pay-note {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 14px;
+}
+
+.checkout .pay-warning {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Gambar QRIS di halaman */
+.checkout .qris-image-container {
+    text-align: center;
+    margin: 12px 0;
+}
+
+.checkout .qris-image {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    cursor: zoom-in;
+}
+
+/* Modal QRIS */
+.qris-modal[hidden] {
+    display: none;
+}
+
+.qris-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.qris-modal-backdrop {
+    position: absolute;
+    inset: 0;
+}
+
+.qris-modal-content {
+    position: relative;
+    width: min(90vw, 520px);
+    max-height: 90vh;
+}
+
+.qris-modal-content img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.qris-modal-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+/* Promo code */
+.promo-code-box {
+  margin: 18px 0 14px;
+  padding: 15px;
+  border: 1px solid rgba(53, 185, 108, .3);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(18, 48, 28, .72), rgba(47, 18, 25, .38));
+}
+.promo-code-box label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text, #f5fbf6);
+  font-size: 14px;
+  font-weight: 750;
+}
+.promo-code-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+}
+.promo-code-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgba(200, 228, 208, .2);
+  border-radius: 10px;
+  color: var(--text, #f5fbf6);
+  background: rgba(7, 19, 12, .8);
+  text-transform: uppercase;
+}
+.promo-code-controls input::placeholder { color: #91aa99; text-transform: none; }
+.promo-code-controls input:focus-visible {
+  outline: 2px solid rgba(53, 185, 108, .55);
+  outline-offset: 2px;
+}
+.promo-code-controls button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 750;
+  background: linear-gradient(125deg, #bd263a, #126d3d);
+  cursor: pointer;
+}
+.promo-code-controls button:disabled { opacity: .6; cursor: wait; }
+.promo-code-status {
+  min-height: 1.25em;
+  margin: 8px 0 0;
+  color: var(--muted, #afc3b4);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.promo-code-status.is-success { color: #8ae3aa; }
+.promo-code-status.is-expired, .promo-code-status.is-invalid { color: #ff9eaa; }
+.promo-code-status.is-error { color: #ffd58a; }
+.promo-discount-row { color: #9ce8b5; font-weight: 750; }

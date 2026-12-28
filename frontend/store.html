@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store | JaydreamStore</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobilestore.css">
+    <link rel="stylesheet" href="css/christmas-theme.css">
+</head>
+<body>
+<div class="christmas-cloud-parallax" aria-hidden="true">
+  <div class="cloud-layer cloud-layer-back" data-cloud-depth=".012"></div>
+  <div class="cloud-layer cloud-layer-mid" data-cloud-depth=".022"></div>
+</div>
+<nav>
+    <div class="logo">
+        <img src="assets/logo.png" alt="JaydreamStore">
+        <h2>JaydreamStore</h2>
+    </div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="store.html" class="active">Store</a></li>
+        <li><a href="topup.html">Top Up</a></li>
+        <li><a href="joki.html">Jasa / Joki</a></li>
+        <li><a href="about.html">About Us</a></li>
+            <li><a href="forum.html">Forum</a></li>
+    </ul>
+    <button id="nav-auth-btn" onclick="window.location.href='login.html'">Login</button>
+    <button class="menu-toggle" aria-label="Buka Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<section class="store">
+    <div class="store-heading">
+        <span class="section-label">JAYDREAMSTORE</span>
+        <h1>Store</h1>
+        <p>Pilih produk yang kamu butuhkan dari katalog kami.</p>
+    </div>
+    <div class="search-box">
+        <input type="text" id="search" placeholder="Cari produk..." autocomplete="off" oninput="searchProduct()">
+    </div>
+    <div class="category-filter">
+        <button type="button" class="category-button active" onclick="filterCategory('All')">Semua</button>
+        <button type="button" class="category-button" onclick="filterCategory('Preset')">Preset</button>
+        <button type="button" class="category-button" onclick="filterCategory('Premium')">Premium</button>
+        <button type="button" class="category-button" onclick="filterCategory('Top Up')">Top Up</button>
+    </div>
+    <div id="products" class="product-grid"></div>
+</section>
+<footer>
+    <div class="copyright">© 2026 JaydreamStore</div>
+</footer>
+<script src="js/auth-config.js"></script>
+<script src="js/auth-client.js"></script>
+<script src="js/store.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/jaybotwidget.js"></script>
+<script>
+document.querySelectorAll('.menu-toggle').forEach(b => b.addEventListener('click', () => {
+  const open = b.closest('nav').querySelector('ul').classList.toggle('show');
+  b.classList.toggle('active', open);
+  b.setAttribute('aria-expanded', open);
+}));
+</script>
+    <script src="js/cloud-parallax.js"></script>
+</body>
+</html>

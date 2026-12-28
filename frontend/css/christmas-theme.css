@@ -1,0 +1,846 @@
+/* JaydreamStore Christmas Edition theme. */
+:root {
+  --holiday-green: #17864b;
+  --holiday-green-bright: #2fbd70;
+  --holiday-red: #d94a52;
+  --holiday-red-bright: #fb7185;
+  --holiday-ice: #e7f5ff;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 4% 22%, rgba(23, 134, 75, .085), transparent 30rem),
+    radial-gradient(ellipse at 96% 58%, rgba(217, 74, 82, .075), transparent 34rem),
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, .08) 0%, transparent 55%);
+}
+
+nav {
+  border-bottom-color: rgba(47, 189, 112, .2);
+  box-shadow: 0 7px 28px rgba(9, 30, 20, .16);
+}
+
+.logo img { filter: drop-shadow(0 0 11px rgba(47, 189, 112, .24)); }
+nav ul a.active { text-shadow: 0 0 14px rgba(47, 189, 112, .27); }
+nav ul a[href="forum.html"] {
+  color: var(--holiday-ice);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 74, 82, .8);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+nav ul a[href="forum.html"].active { color: var(--holiday-green-bright); }
+
+.hero {
+  background-image:
+    radial-gradient(ellipse at 92% 22%, rgba(217, 74, 82, .1), transparent 28rem),
+    radial-gradient(ellipse at 8% 78%, rgba(23, 134, 75, .1), transparent 32rem);
+}
+
+.card:nth-child(4n + 1), .why-card:nth-child(4n + 1) { border-top-color: rgba(217, 74, 82, .4); }
+.card:nth-child(4n + 2), .why-card:nth-child(4n + 2) { border-top-color: rgba(47, 189, 112, .42); }
+.card:nth-child(4n + 3), .why-card:nth-child(4n + 3) { border-top-color: rgba(245, 158, 11, .42); }
+.card:nth-child(4n + 4), .why-card:nth-child(4n + 4) { border-top-color: rgba(217, 74, 82, .3); }
+
+footer { border-top: 1px solid rgba(47, 189, 112, .2); }
+.copyright { border-top-color: rgba(217, 74, 82, .16); }
+
+/* A small snowflake appears on hover/focus across the site's buttons. */
+button:not(.menu-toggle):not(.jd-popup-close) {
+  position: relative;
+}
+button:not(.menu-toggle):not(.jd-popup-close)::after,
+.jd-btn-wa::after {
+  content: "❄";
+  position: absolute;
+  top: -10px;
+  right: -7px;
+  z-index: 2;
+  color: #e7f5ff;
+  font-size: 17px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(5px) rotate(-20deg) scale(.65);
+  pointer-events: none;
+  text-shadow: 0 0 9px rgba(231, 245, 255, .9);
+  transition: opacity .18s ease, transform .24s ease;
+}
+button:not(.menu-toggle):not(.jd-popup-close):hover::after,
+button:not(.menu-toggle):not(.jd-popup-close):focus-visible::after,
+.jd-btn-wa:hover::after,
+.jd-btn-wa:focus-visible::after {
+  opacity: .95;
+  transform: translateY(0) rotate(0) scale(1);
+}
+
+/* The home promotion popup uses the existing modal flow with a Christmas frame. */
+.jd-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(4, 8, 12, .78);
+  backdrop-filter: blur(9px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+.jd-popup-overlay.show { opacity: 1; visibility: visible; }
+.jd-popup-box {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: min(90vh, 850px);
+  overflow: auto;
+  border: 1px solid rgba(47, 189, 112, .65);
+  border-radius: 24px;
+  background: linear-gradient(155deg, #151924, #101811 72%, #27151a);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .62), 0 0 0 5px rgba(217, 74, 82, .14), 0 0 34px rgba(47, 189, 112, .15);
+  transform: translateY(16px) scale(.97);
+  transition: transform .3s cubic-bezier(.2,.75,.2,1);
+}
+.jd-popup-overlay.show .jd-popup-box { transform: translateY(0) scale(1); }
+.jd-popup-img-wrap { overflow: hidden; border-radius: 22px 22px 0 0; background: #0b0d13; }
+.jd-popup-img-wrap img { width: 100%; height: auto; max-height: 52vh; aspect-ratio: auto; object-fit: contain; }
+.jd-popup-content { padding: 22px 26px 26px; text-align: center; }
+.jd-popup-content h4 { margin: 0 0 8px; color: #f8fafc; font-size: clamp(20px, 4vw, 28px); }
+.jd-popup-content p { margin: 0 auto 18px; max-width: 52ch; color: #cbd5e1; }
+.jd-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(12, 16, 20, .78);
+  cursor: pointer;
+}
+.jd-btn-wa {
+  position: relative;
+  padding: 12px 22px;
+  border: 1px solid rgba(47, 189, 112, .55);
+  border-radius: 999px;
+  color: white;
+  font-weight: 750;
+  background: linear-gradient(135deg, #17864b, #0d6138);
+  box-shadow: 0 9px 22px rgba(23, 134, 75, .25);
+}
+
+/* Coming soon forum page */
+.forum-page { min-height: 100vh; }
+.forum-coming-soon {
+  position: relative;
+  display: grid;
+  min-height: min(76vh, 760px);
+  place-items: center;
+  overflow: hidden;
+  padding: 70px var(--page-space);
+  text-align: center;
+}
+.forum-coming-soon::before, .forum-coming-soon::after {
+  position: absolute;
+  content: "";
+  width: min(42vw, 430px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: .17;
+  pointer-events: none;
+}
+.forum-coming-soon::before { top: 8%; left: 4%; background: var(--holiday-green-bright); }
+.forum-coming-soon::after { right: 3%; bottom: 5%; background: var(--holiday-red); }
+.forum-coming-content { position: relative; z-index: 2; width: min(780px, 100%); }
+.forum-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  border: 1px solid rgba(47, 189, 112, .34);
+  border-radius: 999px;
+  color: #a7f3c7;
+  background: rgba(23, 134, 75, .12);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.forum-coming-content h1 {
+  margin: 0 auto 18px;
+  color: var(--text);
+  font-size: clamp(42px, 8vw, 78px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.forum-coming-content h1 span {
+  display: block;
+  margin-top: 8px;
+  color: transparent;
+  background: linear-gradient(100deg, var(--holiday-green-bright), #fbbf24 50%, var(--holiday-red-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.forum-coming-content p { max-width: 58ch; margin: 0 auto 26px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+.forum-coming-content .forum-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid rgba(47, 189, 112, .35);
+  border-radius: 14px;
+  color: white;
+  text-decoration: none;
+  font-weight: 750;
+  background: linear-gradient(120deg, rgba(23,134,75,.92), rgba(217,74,82,.83));
+  box-shadow: 0 12px 28px rgba(0,0,0,.28);
+}
+
+@media (max-width: 820px) {
+  .jd-popup-overlay { padding: 14px; }
+  .jd-popup-box { border-radius: 18px; }
+  .jd-popup-img-wrap { border-radius: 16px 16px 0 0; }
+  .jd-popup-content { padding: 18px 18px 22px; }
+  .forum-coming-soon { min-height: 72vh; padding: 54px var(--page-space); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jd-popup-overlay, .jd-popup-box, button::after, .jd-btn-wa::after { transition: none; }
+}
+/* Home hero image follows pointer and scroll at a restrained depth. */
+.checkout-forum-link {
+  margin-left: auto;
+  color: var(--holiday-ice);
+  font-weight: 700;
+  text-decoration-color: var(--holiday-red);
+  text-underline-offset: 4px;
+}
+/* Lightweight snowfall and the layered winter forest on the Home hero. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.home-winter-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+.winter-layer {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+.winter-layer-far {
+  bottom: -2%;
+  height: 58%;
+  opacity: .56;
+  background-image: url("../assets/winter-forest-far.svg");
+}
+.winter-layer-near {
+  bottom: -2%;
+  height: 42%;
+  opacity: .76;
+  background-image: url("../assets/winter-forest-near.svg");
+}
+.home-snow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-snow-flake,
+.snowfall-flake {
+  position: absolute;
+  top: -10px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #f3f8fb;
+  opacity: var(--snow-alpha, .48);
+  box-shadow: 0 0 5px rgba(235, 247, 255, .52);
+  animation: winter-fall var(--snow-duration, 20s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform;
+}
+.home-snow-flake { z-index: 2; }
+@keyframes winter-fall {
+  from { transform: translate3d(0, -8vh, 0); }
+  to { transform: translate3d(var(--snow-drift, 0px), 112vh, 0); }
+}
+.snowfall-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snowfall-flake { opacity: calc(var(--snow-alpha, .4) * .72); }
+.hero-text { position: relative; z-index: 4; }
+.hero-image { z-index: 3; }
+.hero-waves { z-index: 2; }
+
+@media (max-width: 820px) {
+  .winter-layer-far { height: 48%; opacity: .43; }
+  .winter-layer-near { height: 34%; opacity: .66; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-snow-flake, .snowfall-flake { animation: none; display: none; }
+  .winter-layer, .hero-image { will-change: auto; }
+}
+/* Keep seasonal details out of the way of labels and hit targets. */
+button:not(.menu-toggle):not(.jd-popup-close)::after,
+.jd-btn-wa::after { content: none !important; display: none !important; }
+button:not(.menu-toggle):not(.jd-popup-close):hover,
+button:not(.menu-toggle):not(.jd-popup-close):focus-visible,
+.jd-btn-wa:hover, .jd-btn-wa:focus-visible {
+  outline-color: rgba(231, 245, 255, .62);
+  box-shadow: 0 0 0 1px rgba(231, 245, 255, .22), 0 0 20px rgba(47, 189, 112, .14);
+}
+.snowfall-layer { z-index: 6; }.home-snow-flake:nth-child(5n)::before,
+.snowfall-flake:nth-child(7n)::before {
+  content: "❄";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: rgba(239, 248, 255, .82);
+  font-size: 8px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 5px rgba(235, 247, 255, .5);
+}
+/* Christmas Edition palette: cranberry red, evergreen, snow white. */
+:root {
+  --holiday-green: #18864b;
+  --holiday-green-bright: #35b96c;
+  --holiday-red: #d53045;
+  --holiday-red-bright: #f45b6d;
+  --holiday-ice: #eaf5f2;
+  --primary: var(--holiday-red);
+  --primary-2: var(--holiday-green);
+  --primary-soft: rgba(53, 185, 108, .15);
+  --background: #07130c;
+  --background-alt: #0b1b11;
+  --surface: #122219;
+  --surface-2: #1a2d20;
+  --text: #f5fbf6;
+  --muted: #afc3b4;
+  --border: rgba(219, 245, 226, .1);
+  --border-hover: rgba(244, 91, 109, .56);
+  --shadow: 0 14px 34px rgba(0, 0, 0, .38);
+  --shadow-primary: 0 12px 30px rgba(213, 48, 69, .24);
+  --jd-bg-main: #07130c;
+  --jd-bg-secondary: #0b1b11;
+  --jd-card-bg: #122219;
+  --jd-card-hover: #1a2d20;
+  --jd-card-border: rgba(219, 245, 226, .12);
+  --jd-primary: var(--holiday-red);
+  --jd-primary-glow: rgba(213, 48, 69, .28);
+  --jd-accent: var(--holiday-green-bright);
+  --jd-gold: var(--holiday-red);
+  --jd-success: var(--holiday-green-bright);
+  --jd-danger: var(--holiday-red-bright);
+  --gold: var(--holiday-red);
+}
+
+html, body {
+  background-color: var(--background) !important;
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgba(24, 134, 75, .2), transparent 34rem),
+    radial-gradient(ellipse at 94% 44%, rgba(213, 48, 69, .15), transparent 38rem),
+    linear-gradient(180deg, #07130c, #09170e 48%, #07130c) !important;
+  color: var(--text) !important;
+}
+body { color-scheme: dark; }
+nav {
+  background: rgba(5, 18, 10, .91) !important;
+  border-bottom: 1px solid rgba(53, 185, 108, .32) !important;
+  box-shadow: 0 8px 30px rgba(2, 10, 5, .34) !important;
+}
+.logo h2 {
+  background: linear-gradient(110deg, var(--holiday-red-bright), #f6f8f3 45%, var(--holiday-green-bright)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+nav ul a:hover, nav ul a:focus-visible, nav ul a.active { color: var(--holiday-green-bright); }
+nav ul a[href="forum.html"] { color: #f6b6be; text-decoration-color: var(--holiday-green-bright); }
+nav ul a[href="forum.html"].active { color: var(--holiday-green-bright); }
+
+.hero {
+  background-image:
+    radial-gradient(ellipse at 87% 18%, rgba(213, 48, 69, .16), transparent 28rem),
+    radial-gradient(ellipse at 12% 75%, rgba(24, 134, 75, .18), transparent 32rem);
+}
+.hero-text h1 span,
+.forum-coming-content h1 span {
+  background: linear-gradient(100deg, var(--holiday-red-bright), #f5f8f4 48%, var(--holiday-green-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-text button,
+nav button:not(.menu-toggle),
+.auth-card button,
+.category-filter button,
+.summary button,
+.product-card button,
+.jd-btn-wa,
+.jd-btn-primary,
+.jd-btn-success,
+.product-buy-button {
+  color: #fff !important;
+  background: linear-gradient(125deg, #bd263a 0%, var(--holiday-red) 40%, #126d3d 100%) !important;
+  border: 1px solid rgba(241, 255, 245, .14) !important;
+  box-shadow: 0 8px 22px rgba(16, 83, 44, .22), 0 4px 14px rgba(213, 48, 69, .14) !important;
+}
+nav #nav-auth-btn {
+  background: linear-gradient(125deg, #bd263a, #126d3d) !important;
+  box-shadow: 0 5px 18px rgba(24, 134, 75, .25) !important;
+}
+section.hero:not(.about-hero) .hero-text button {
+  background: linear-gradient(125deg, #bd263a, #126d3d) !important;
+  box-shadow: 0 8px 24px rgba(24, 134, 75, .2), 0 5px 18px rgba(213, 48, 69, .2) !important;
+}
+section.hero:not(.about-hero) .hero-text h1 span {
+  background: linear-gradient(100deg, var(--holiday-red-bright), #f5f8f4 48%, var(--holiday-green-bright)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.card, .why-card, .dashboard-card, .testimonial-card, .product-card,
+.auth-card, .contact-card, .jd-card, .jd-sticky-card,
+.checkout-container, .product-box, .summary, .payment-card {
+  background-color: rgba(18, 34, 25, .92);
+  border-color: rgba(219, 245, 226, .11);
+  box-shadow: var(--shadow);
+}
+.card:nth-child(4n + 1), .why-card:nth-child(4n + 1) { border-top-color: rgba(244, 91, 109, .58); }
+.card:nth-child(4n + 2), .why-card:nth-child(4n + 2) { border-top-color: rgba(53, 185, 108, .6); }
+.card:nth-child(4n + 3), .why-card:nth-child(4n + 3) { border-top-color: rgba(244, 91, 109, .34); }
+.card:nth-child(4n + 4), .why-card:nth-child(4n + 4) { border-top-color: rgba(53, 185, 108, .36); }
+.card:hover, .why-card:hover, .product-card:hover, .jd-card:hover { border-color: var(--holiday-green-bright); }
+.testimonial { background: linear-gradient(135deg, rgba(18, 55, 32, .58), rgba(49, 16, 24, .48)); }
+.testimonial-card h4, .product-card .product-price span { color: var(--holiday-red-bright); }
+.product-card .product-category { color: #a9efc1; border-color: rgba(53, 185, 108, .38); background: rgba(24, 134, 75, .15); }
+.promo-badge, .recommended-badge { color: #ff9eaa; border-color: rgba(244, 91, 109, .48); }
+.promo-badge::before, .recommended-badge::before { color: var(--holiday-green-bright); }
+.recommended-product { border-color: rgba(53, 185, 108, .44); }
+footer { background: rgba(5, 18, 10, .85); border-top: 1px solid rgba(53, 185, 108, .32); }
+.copyright { border-top-color: rgba(213, 48, 69, .22); }
+
+input, select, textarea {
+  color: var(--text);
+  background-color: rgba(8, 20, 12, .86);
+  border-color: rgba(200, 228, 208, .18);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--holiday-green-bright) !important; box-shadow: 0 0 0 3px rgba(53, 185, 108, .16) !important; }
+.category-filter button.active, .category-button.active { background: linear-gradient(125deg, var(--holiday-red), var(--holiday-green)) !important; color: #fff !important; }
+
+/* Home's forest and deer stay fixed as a subtle background while content scrolls. */
+.home-winter-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .23;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+.home-winter-scene .winter-layer { will-change: auto; }
+.home-winter-scene .winter-layer-far { bottom: -2%; height: 54vh; opacity: .53; }
+.home-winter-scene .winter-layer-near { bottom: -2%; height: 39vh; opacity: .72; }
+
+/* White cloud layers with scroll-only parallax on Store, About, Joki, and Forum. */
+.christmas-cloud-parallax {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+.cloud-layer {
+  position: absolute;
+  left: -18%;
+  width: 136%;
+  background-image: url("../assets/christmas-clouds.svg");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 1020px 100%;
+  filter: drop-shadow(0 0 16px rgba(231, 245, 255, .08));
+  will-change: transform;
+}
+.cloud-layer-back { top: 5%; height: clamp(125px, 22vh, 240px); opacity: .16; background-size: 1180px 100%; }
+.cloud-layer-mid { top: 36%; height: clamp(145px, 26vh, 280px); opacity: .21; background-size: 940px 100%; }
+.cloud-layer-front { bottom: 4%; height: clamp(125px, 21vh, 225px); opacity: .13; background-size: 1090px 100%; }
+
+/* Special mobile rules from earlier files also use !important, so match that here. */
+@media (max-width: 820px) {
+  nav #nav-auth-btn { background: linear-gradient(125deg, #bd263a, #126d3d) !important; }
+  section.hero:not(.about-hero) .hero-text h1 span {
+    background: linear-gradient(100deg, var(--holiday-red-bright), #f5f8f4 48%, var(--holiday-green-bright)) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  section.hero:not(.about-hero) .hero-text button { background: linear-gradient(125deg, #bd263a, #126d3d) !important; }
+  .cloud-layer-back { top: 7%; }
+  .cloud-layer-mid { top: 39%; }
+  .cloud-layer-front { bottom: 7%; }
+  .home-winter-scene { opacity: .19; }
+}
+
+/* Bot and checkout pages use separate stylesheets; bring their surfaces into the same palette. */
+.chat-wrapper { background: rgba(13, 31, 19, .94) !important; border-color: rgba(53, 185, 108, .24) !important; }
+.chat-header { background: rgba(8, 24, 14, .96) !important; border-color: rgba(53, 185, 108, .2) !important; }
+.bot-avatar { background: linear-gradient(135deg, var(--holiday-red), var(--holiday-green)) !important; }
+.message.user, .message-row.user .message-bubble { background: linear-gradient(135deg, #a82437, #146a3b) !important; }
+.chat-input, .chat-input-area, .chat-footer { background: #0b1b11 !important; border-color: rgba(53, 185, 108, .2) !important; }
+.send-btn, .send-button { background: linear-gradient(135deg, var(--holiday-red), var(--holiday-green)) !important; }
+.checkout-container { background: rgba(18, 34, 25, .92) !important; }
+.checkout-container input, .checkout-container select { background: #0b1b11 !important; color: var(--text) !important; border-color: rgba(53, 185, 108, .3) !important; }
+.checkout-container button { background: linear-gradient(135deg, var(--holiday-red), var(--holiday-green)) !important; color: #fff !important; }
+/* Bring the separate Joki, chat, checkout and mobile components into the same red-green system. */
+nav ul li a:hover, nav ul li a.active {
+  color: #b5f3c9 !important;
+  background: rgba(24, 134, 75, .22) !important;
+}
+button:not(.menu-toggle):not(.jd-popup-close) {
+  color: #fff;
+  background: linear-gradient(125deg, #bd263a 0%, var(--holiday-red) 42%, #126d3d 100%);
+  border-color: rgba(241, 255, 245, .16);
+}
+.jd-joki-tab { background: rgba(18, 34, 25, .94) !important; border-color: rgba(53, 185, 108, .28) !important; }
+.jd-joki-tab:hover, .jd-joki-tab.active { background: linear-gradient(125deg, var(--holiday-red), var(--holiday-green)) !important; border-color: transparent !important; }
+.jd-badge { background: rgba(24, 134, 75, .2) !important; border-color: rgba(53, 185, 108, .42) !important; color: #b5f3c9 !important; }
+.jd-page-header h1 span { background: linear-gradient(100deg, var(--holiday-red-bright), #f5f8f4 48%, var(--holiday-green-bright)) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+.jd-item-card.selected, .jd-item-card:hover { background: linear-gradient(145deg, rgba(18, 56, 32, .96), rgba(45, 18, 25, .9)) !important; border-color: var(--holiday-green-bright) !important; }
+.jd-item-badge, .jd-item-badge.best { background: linear-gradient(100deg, var(--holiday-red), var(--holiday-green)) !important; color: #fff !important; }
+.jd-summary-box { background: rgba(7, 19, 12, .94) !important; border-color: rgba(53, 185, 108, .28) !important; }
+.jd-price-final { color: #8ae3aa !important; }
+.back-btn, .icon-btn { background: rgba(24, 50, 31, .84) !important; border-color: rgba(53, 185, 108, .24) !important; }
+.back-btn:hover, .icon-btn:hover { background: rgba(24, 134, 75, .42) !important; color: #fff !important; }
+.message-row.bot .msg-bubble { background: rgba(18, 39, 25, .96) !important; border-color: rgba(53, 185, 108, .19) !important; }
+.message-row.user .msg-bubble, .message-row.bot .msg-avatar { background: linear-gradient(125deg, #bd263a, #126d3d) !important; }
+.input-form { background: rgba(8, 22, 13, .96) !important; border-color: rgba(53, 185, 108, .23) !important; }
+.input-form:focus-within { border-color: var(--holiday-green-bright) !important; }
+.input-form textarea { color: var(--text) !important; }
+.input-form textarea::placeholder { color: #9bb3a2 !important; }
+
+@media (max-width: 820px) {
+  nav > button:not(.menu-toggle) { background: linear-gradient(125deg, #bd263a, #126d3d) !important; }
+  .home-winter-scene { opacity: .19; }
+}
+.checkout .pay-option {
+  background: rgba(13, 31, 19, .96) !important;
+  border-color: rgba(53, 185, 108, .25) !important;
+  color: var(--text) !important;
+}
+.checkout .pay-option-name { color: var(--text) !important; }
+.checkout .pay-option:hover, .checkout .pay-option.is-selected {
+  background: rgba(24, 85, 47, .44) !important;
+  border-color: var(--holiday-green-bright) !important;
+  box-shadow: 0 0 0 3px rgba(53, 185, 108, .12) !important;
+}
+.checkout .pay-option.is-selected .pay-option-circle,
+.checkout .pay-option.is-selected .pay-option-circle::after { border-color: var(--holiday-red-bright) !important; background: var(--holiday-red-bright) !important; }
+.checkout .pay-number { background: rgba(8, 22, 13, .94) !important; border-color: rgba(53, 185, 108, .35) !important; color: #eaf5f2 !important; }
+.checkout .pay-note { color: var(--holiday-red-bright) !important; }
+.checkout .pay-method-note, .checkout .pay-warning { color: var(--muted) !important; }
+.qris-modal { background: rgba(2, 8, 4, .84) !important; }
+.qris-modal-content img { background: #fff !important; }
+.menu-toggle span { background: linear-gradient(90deg, var(--holiday-red-bright), var(--holiday-green-bright)) !important; }
+.chat-box::-webkit-scrollbar-thumb { background: rgba(53, 185, 108, .45) !important; }
+.prompt-chip { background: rgba(24, 50, 31, .84) !important; border-color: rgba(53, 185, 108, .22) !important; color: #dff7e7 !important; }
+.prompt-chip:hover { background: rgba(24, 134, 75, .34) !important; border-color: var(--holiday-green-bright) !important; }
+/* Smaller, soft cloud silhouettes keep the background light and cheap to draw. */
+.christmas-cloud-parallax {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+.cloud-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-image: url("../assets/christmas-clouds.svg");
+  background-repeat: repeat-x;
+  background-position: center center;
+  filter: none;
+}
+.cloud-layer-back {
+  top: 12%;
+  height: clamp(80px, 13vh, 142px);
+  opacity: .11;
+  background-size: 1450px 100%;
+}
+.cloud-layer-mid {
+  top: 47%;
+  height: clamp(92px, 16vh, 170px);
+  opacity: .15;
+  background-size: 1250px 100%;
+  background-position: 180px center;
+}
+.cloud-layer-front { display: none !important; }
+@media (max-width: 820px) {
+  .cloud-layer-back { top: 14%; height: 100px; opacity: .1; }
+  .cloud-layer-mid { top: 50%; height: 115px; opacity: .13; }
+}
+
+.testimonial-card h2,
+.testimonial-card h6 {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Shared phone navigation and lightweight winter effects. */
+.menu-toggle { display: none; }
+
+@media (max-width: 820px) {
+  html,
+  body { overflow-x: clip; }
+
+  nav {
+    position: sticky !important;
+    top: 0;
+    z-index: 1100;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 60px;
+    margin: 0;
+    padding: 7px 14px !important;
+    overflow: visible !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  nav .logo {
+    display: flex !important;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px !important;
+    min-width: 0;
+  }
+
+  nav .logo img {
+    flex: 0 0 34px;
+    width: 34px !important;
+    height: 34px !important;
+    object-fit: contain;
+  }
+
+  nav .logo h2 {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+    overflow: hidden;
+    font-size: clamp(15px, 4.2vw, 18px) !important;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  nav .nav-actions {
+    display: flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  nav #nav-auth-btn,
+  nav > button:not(.menu-toggle) {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-height: 38px;
+    margin: 0 !important;
+    padding: 7px 12px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  nav .menu-toggle {
+    display: flex !important;
+    flex: 0 0 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid rgba(234, 245, 242, .14) !important;
+    border-radius: 12px !important;
+    background: rgba(16, 39, 24, .78) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  nav .menu-toggle:hover,
+  nav .menu-toggle:active,
+  nav .menu-toggle:focus {
+    background: rgba(16, 39, 24, .9) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  nav .menu-toggle:focus-visible {
+    outline: 2px solid var(--holiday-green-bright);
+    outline-offset: 2px;
+  }
+
+  nav .menu-toggle span {
+    display: block !important;
+    flex: 0 0 2px;
+    width: 22px !important;
+    height: 2px !important;
+    margin: 0 !important;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--holiday-red-bright), var(--holiday-green-bright)) !important;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+
+  nav .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  nav .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  nav .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  nav > ul {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 7px);
+    right: 10px;
+    left: 10px;
+    z-index: 1101;
+    box-sizing: border-box;
+    width: auto !important;
+    max-height: min(70vh, 480px);
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid rgba(53, 185, 108, .26);
+    border-bottom-color: rgba(244, 91, 109, .3);
+    border-radius: 16px;
+    background: rgba(7, 19, 12, .97) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .48);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    overscroll-behavior: contain;
+  }
+
+  nav > ul.show { display: flex !important; }
+
+  nav > ul li {
+    width: 100%;
+    margin: 0;
+    border: 0;
+  }
+
+  nav > ul li a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px !important;
+    border-radius: 10px;
+    color: var(--text) !important;
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  nav > ul li a:hover,
+  nav > ul li a:focus-visible,
+  nav > ul li a.active {
+    color: #f5fbf6 !important;
+    background: linear-gradient(100deg, rgba(213, 48, 69, .22), rgba(24, 134, 75, .28)) !important;
+    outline: none;
+  }
+
+  .snowfall-layer {
+    z-index: 6 !important;
+    pointer-events: none;
+  }
+
+  .christmas-cloud-parallax {
+    inset: 60px 0 0;
+    contain: paint;
+  }
+
+  .cloud-layer {
+    left: -4%;
+    width: 108%;
+    filter: none;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .cloud-layer-back {
+    top: 12%;
+    height: clamp(76px, 12vh, 112px);
+    opacity: .09;
+    background-size: 880px 100%;
+  }
+
+  .cloud-layer-mid {
+    top: 48%;
+    height: clamp(84px, 14vh, 126px);
+    opacity: .12;
+    background-size: 740px 100%;
+    background-position: 90px center;
+  }
+
+  .cloud-layer-front { display: none !important; }
+
+  .home-winter-scene { opacity: .15; }
+  .home-winter-scene .winter-layer-far { height: 43vh; opacity: .42; }
+  .home-winter-scene .winter-layer-near { height: 31vh; opacity: .58; }
+}
+
+@media (max-width: 380px) {
+  nav { padding-right: 10px !important; padding-left: 10px !important; }
+  nav .logo h2 { font-size: 15px !important; }
+  nav #nav-auth-btn,
+  nav > button:not(.menu-toggle) { padding-right: 9px !important; padding-left: 9px !important; }
+  nav > ul { right: 8px; left: 8px; }
+}
