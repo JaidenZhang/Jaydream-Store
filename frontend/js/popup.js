@@ -1,6 +1,6 @@
 (() => {
   const config = {
-    imageUrl: 'assets/christmas-banner.jpg',
+    imageUrl: 'assets/bannerchristmas.png',
     fallbackImage: 'assets/Iklanbanner.jpg',
     title: 'JaydreamStore Christmas Edition',
     description: 'Rayakan musim liburan dengan suasana baru di JaydreamStore.',
